@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Poppins } from "next/font/google";
 import "./globals.css";
+import { Sidebar } from "@/components/ui/sidebar";
+import { AppSidebar } from "./component/app-sidebar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["100","200","300","400","500","600","700","800","900"]
 });
 
 export const metadata: Metadata = {
@@ -21,9 +26,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <SidebarProvider style={
+        {
+          "--sidebar-width": "12rem", // Adjust to your desired width, default is 16rem
+        } as React.CSSProperties
+      }>
+        <main className="flex items-start max-w-screen secondary">
+          <AppSidebar />
+          <body className="min-h-full flex flex-col">
+            <SidebarTrigger />
+            {children}
+          </body>
+        </main>
+      </SidebarProvider>
     </html>
   );
 }
