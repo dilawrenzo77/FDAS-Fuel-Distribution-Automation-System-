@@ -3,7 +3,7 @@ import { Geist, Poppins } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/ui/sidebar";
 import { AppSidebar } from "./component/app-sidebar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar"
 
 
 const geistSans = Geist({
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           "--sidebar-width": "12rem", // Adjust to your desired width, default is 16rem
         } as React.CSSProperties
       }>
-        <main className="flex items-start max-w-screen secondary">
+        <main className="flex items-start max-w-full secondary">
           <AppSidebar />
           <body className="min-h-full flex flex-col">
             <SidebarTrigger />
