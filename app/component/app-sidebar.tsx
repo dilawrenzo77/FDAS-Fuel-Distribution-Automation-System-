@@ -80,7 +80,7 @@ export function AppSidebar() {
                     tooltip={item.title}
                     className={item.title === "Dashboard" ? "bg-green-600 text-white hover:bg-green-700 cursor-pointer" : ""}
                   >
-                    <div href={item.url} className="flex items-center gap-3">
+                    <div className="flex items-center gap-3">
                       <item.icon />
                       <span>{item.title}</span>
                     </div>
@@ -98,7 +98,7 @@ export function AppSidebar() {
               {reports.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton tooltip={item.title}>
-                    <div href={item.url} className="flex items-center gap-3 cursor-pointer">
+                    <div className="flex items-center gap-3 cursor-pointer">
                       <item.icon />
                       <span>{item.title}</span>
                     </div>
@@ -116,7 +116,7 @@ export function AppSidebar() {
               {accounts.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton tooltip={item.title}>
-                    <div href={item.url} className="flex items-center gap-3 cursor-pointer">
+                    <div className="flex items-center gap-3 cursor-pointer">
                       <item.icon />
                       <span>{item.title}</span>
                     </div>
