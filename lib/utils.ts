@@ -159,3 +159,82 @@ export const fraudData = [
         level: "Low"
     }
 ]
+
+export const allocationData = [
+    {
+            type: "Routine",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "45%",
+            status: "Rejected",
+            depot: "tajelon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+    {
+            type: "Routine",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "45%",
+            status: "Rejected",
+            depot: "tajelon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+    {
+            type: "Urgent",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "62%",
+            status: "Dispensed",
+            depot: "Postagolon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+    {
+            type: "Urgent",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "55%",
+            status: "Dispensed",
+            depot: "Postagolon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+    {
+            type: "Urgent",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "77%",
+            status: "Dispensed",
+            depot: "Postagolon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+    {
+            type: "Urgent",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "90%",
+            status: "Dispensed",
+            depot: "Postagolon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },{
+            type: "Routine",
+            fuel: "Diesel",
+            demand: 5000,
+            allocated: "3400",
+            fufilled: "35%",
+            status: "Rejected",
+            depot: "Postagolon depot",
+            date: "19 Nov",
+            time: "09:23"
+    },
+]

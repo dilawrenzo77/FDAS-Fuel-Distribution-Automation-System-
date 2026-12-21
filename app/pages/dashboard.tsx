@@ -1,6 +1,6 @@
 import {FileChartColumnIncreasing, Download,TrendingUp, TrendingDown, TrendingUpDown,
     ChevronDown,Fuel,CircleSmall, CalendarDays, Box,
-    ArrowRight, ArrowBigUpDash} from "lucide-react";
+    ArrowRight,Check, ArrowBigUpDash, ArrowDownToLine, GitCommitHorizontal, CircleCheck, Zap} from "lucide-react";
 import {
   Table,
   TableBody,
@@ -22,7 +22,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 
-import { demandData, comparativeData, fraudData } from "../../lib/utils";
+import { demandData, comparativeData, fraudData, allocationData } from "../../lib/utils";
 import PinBarChart from "../component/bar-chart";
 import FuelDonutChart from "../component/pie-chart";
 import BarList from "../component/bar-list";
@@ -446,6 +446,241 @@ export default function dashboard() {
             </div>
 
             <BarList  />
+        </div>
+
+        
+        
+        
+        <div className="flex items-stretch p-2 gap-2">
+            <div className="w-8/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
+                <div className="flex items-center justify-between p-2">
+                    <div className="flex flex-col items-start gap-1 min-w-0">
+                        <p className="text-sm font-semibold">Customer Transaction & Allocation History</p>
+                        <p className="text-xs text-gray-400">Last 12 months . 47 transactions . BDT 8.4M total value</p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex items-center gap-2 rounded-full px-2 py-1 border border-gray-400">
+                            <p className="text-[0.6rem] text-gray-300">Period </p>
+                            <p className="text-[0.6rem] text-gray-600 font-semibold">Last 12M </p>
+                        </div>
+
+                        <div className="flex items-center gap-2 rounded-full px-2 py-1 border border-gray-400">
+                            <ArrowDownToLine size={12} className="text-gray-600"/>
+                            <p className="text-[0.6rem] text-gray-600">Export </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div  className="w-full overflow-x-auto">
+                    <Table className="min-w-full">
+                        <TableHeader className="bg-gray-200 w-full">
+                            <TableRow>
+                            <TableHead className="text-[0.6rem] text-gray-600">Date/Time</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Type</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Fuel</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Demand(L)</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Allocated(L)</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Fufilled %</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Depot</TableHead>
+                            <TableHead className="text-[0.6rem] text-gray-600">Status</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {allocationData.map((item, index) => (
+                                <TableRow key={index}>
+                                    <TableCell className="text-[0.6rem] text-gray-600">
+                                        <div className="flex flex-col items-start">
+                                        <span className="font-semibold">{item.date}</span>
+                                        <span>{item.time}</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell className="text-[0.6rem] text-black">
+                                        <div className="flex flex-col items-start">
+                                            <span className="font-semibold">{item.type}</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell
+                                        className="text-[0.6rem] text-teal-800"
+                                        >
+                                        <div className="flex items-center gap-0.5">
+                                            <GitCommitHorizontal size={10} />
+                                            <span className="text-[0.6rem] font-semibold">{item.fuel}</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell className="text-[0.6rem] font-semibold">{item.demand}</TableCell>
+                                    <TableCell className="text-[0.6rem] font-semibold">{item.allocated}</TableCell>
+                                    <TableCell className="text-[0.6rem] font-semibold">{item.fufilled}</TableCell>
+                                    <TableCell className="text-[0.6rem] font-semibold">{item.depot}</TableCell>
+                                    <TableCell className="text-[0.6rem] text-white">
+                                        {item.status === "Rejected" ? (
+                                            <div className="bg-red-600 flex justify-center rounded-lg px-2 py-1">
+                                                <p className="text-[0.5rem] ">{item.status}</p>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-green-500 flex justify-center rounded-lg px-2 py-1">
+                                                <p className="text-[0.5rem]">{item.status}</p>
+                                            </div>
+                                            )}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                        <TableFooter>
+                            <TableRow className="w-full">
+                                <TableCell colSpan={8} className="p-0">
+                                <div className="flex items-center justify-between w-full px-4 py-2 ">
+                                    <div className="flex items-center gap-4">
+                                        <span className=" text-[0.5rem] text-gray-600">Fufillment ratio: 92.4%</span>
+                                        <span className=" text-[0.5rem] text-gray-600">Compliance score: A(Excellent)</span>
+                                        <div className="flex items-center gap-1">
+                                            <CircleCheck size={10} className="text-green-400"/>
+                                            <span className=" text-[0.5rem] text-gray-600">no outstanding dues</span>
+                                        </div>
+                                    </div>
+                                    
+
+                                    <div className="text-green-700 flex items-center gap-1 text-[0.6rem]">
+                                        <p>view full history(47)</p>
+                                        <ArrowRight size={12}/>
+                                    </div>
+                                </div>
+                                </TableCell>
+                            </TableRow>
+                        </TableFooter>
+                        </Table>
+                </div>
+            </div>
+
+            <div className="w-4/12 min-w-0  flex flex-col gap-2 ">
+                <div className="bg-white flex flex-col gap-4 shadow-md shadow-gray-400/40 rounded-md p-2">
+                    <div className="flex items-center justify-between w-full">
+                        <p className="font-semibold text-xs">Approval Workflow</p>
+                        <div className="px-1 rounded-full border border-gray-600 w-fit">
+                            <p className="text-gray-600 text-[0.6rem]">step 3 of 4</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-start justify-between w-full">
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-600 text-white">
+                            <Check size={12} />
+                            </div>
+                            <p className="text-black text-[0.5rem]">submitted</p>
+                        </div>
+
+                        <div className="flex-1 h-px bg-gray-300 mt-3" />
+
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-green-600 text-white">
+                            <Check size={12} />
+                            </div>
+                            <p className="text-black text-[0.5rem]">validated</p>
+                        </div>
+
+                        <div className="flex-1 h-px bg-gray-300 mt-3" />
+
+                        <div className="flex flex-col items-center gap-2">
+                            <div className="flex items-center justify-center w-6 h-6 rounded-full border-2 border-green-600 text-white">
+                                <p className="text-[0.6rem] font-semibold text-black">3</p>
+                            </div>
+                            <p className="text-black text-[0.5rem]">office review</p>
+                        </div>
+
+                        <div className="flex-1 h-px bg-gray-300 mt-3" />
+
+                        <div className="flex flex-col items-center gap-2 opacity-50">
+                            <div className="flex items-center justify-center w-6 h-6 rounded-full border border-gray-600 text-white">
+                                <p className="text-[0.6rem] font-semibold text-black">4</p>
+                            </div>
+                            <p className="text-black text-[0.5rem]">dispense</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="bg-green-100 shadow-md shadow-gray-400/40 rounded-md p-2 border border-green-600 flex flex-col items-start gap-5">
+                    <div className="flex items-center gap-2">
+                        <Zap size={15} className="text-green-600"/>
+                        <p className="text-xs font-semibold">Allocation Decision</p>
+                    </div>
+
+                    <div className="flex flex-col items-start w-full gap-4">
+                        <div className="flex items-center justify-between border-b border-gray-600 w-full">
+                            <p className="text-[0.7rem] text-gray-600">Demanded</p>
+                            <p className="text-[0.7rem] text-black font-semibold">5000L</p>
+                        </div>
+
+                        <div className="flex items-center justify-between border-b border-gray-600 w-full">
+                            <p className="text-[0.7rem] text-gray-600">System.suggested</p>
+                            <p className="text-[0.7rem] text-black font-semibold">4200L</p>
+                        </div>
+
+                        <div className="flex items-center justify-between border-b border-gray-600 w-full">
+                            <p  className="text-[0.7rem] text-gray-600">Depot Available</p>
+                            <p className="text-[0.7rem] text-black font-semibold">86,420L</p>
+                        </div>
+
+                        <div className="flex items-center justify-between w-full">
+                            <p  className="text-[0.7rem] text-gray-600">Allocated Quantity(Litres)</p>
+                        </div>
+                    </div>
+
+
+                    <div className="flex flex-col items-start gap-1 w-full">
+                        <div className="w-full flex items-stretch justify-between ">
+                            <input type="text" placeholder="4000"  className="bg-white py-1 px-2 placeholder:text-xs w-full"/>
+                            <button className="bg-gray-400 rounded-sm py-1 px-2 text-xs">litres</button>
+                        </div>
+
+                        <div className="flex items-center gap-2 w-full">
+                            <div className="rounded-full px-2 border border-gray-600">
+                                <p className="text-[0.6rem] text-gray-600">25%</p>
+                            </div>
+
+                            <div className="rounded-full px-2 bg-green-500">
+                                <p className="text-[0.6rem] text-white">50%</p>
+                            </div>
+
+                            <div className="rounded-full px-2 border border-gray-600">
+                                <p className="text-[0.6rem] text-gray-600">75%</p>
+                            </div>
+
+
+                            <div className="rounded-full px-2 border border-gray-600">
+                                <p className="text-[0.6rem] text-gray-600">100% Full</p>
+                            </div>
+
+
+                            <div className="rounded-full px-2 border border-gray-600">
+                                <p className="text-[0.6rem] text-gray-600">Suggested</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div className="flex flex-col items-start w-full gap-3">
+                        <p className="text-[0.7rem] text-gray-600">Allocated Quantity(Litres)</p>
+                        <div className="flex items-center gap-4">
+                            <p className="text-black font-semibold text-[0.5rem]">Rule:</p>
+                            <p className="text-gray-400  text-[0.5rem]">Allocating fuel automatically marks this request as </p>
+                            <p className="text-black font-semibold text-[0.5rem]">Approved</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 w-full">
+                        <button className="border border-gray-600 text-xs text-gray-600 bg-white rounded-sm py-1 px-4">
+                            Save Draft
+                        </button>
+
+                        <button className="flex items-center justify-center gap-2 grow text-sm text-white bg-green-500 rounded-sm py-1">
+                            Confirm Allocation
+                            <span><ArrowRight size={15}/></span>
+                        </button>
+                    </div>
+
+
+                </div>
+            </div>
         </div>
     </main>
 };

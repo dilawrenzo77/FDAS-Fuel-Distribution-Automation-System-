@@ -4,8 +4,9 @@ import Profile from "@/public/My_Photo.jpg";
 
 export default function Navbar() {
     return <nav className="bg-white flex items-center justify-between border-b border-gray-400 p-3">
-        <div>
+        <div className="flex items-center gap-1">
             <p className="text-sm">Home</p>
+            <p className="text-sm text-gray-400">/ dashboard</p>
         </div>
         <div className="flex items-center gap-2">
             <div className="flex items-center gap-2 rounded-full border border-gray-400 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500">

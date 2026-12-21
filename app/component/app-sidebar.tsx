@@ -76,11 +76,14 @@ export function AppSidebar() {
             <SidebarMenu>
               {main.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton tooltip={item.title}>
-                    <Link href={item.url} className="flex items-center gap-3">
+                  <SidebarMenuButton
+                    tooltip={item.title}
+                    className={item.title === "Dashboard" ? "bg-green-600 text-white hover:bg-green-700 cursor-pointer" : ""}
+                  >
+                    <div href={item.url} className="flex items-center gap-3">
                       <item.icon />
                       <span>{item.title}</span>
-                    </Link>
+                    </div>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -95,10 +98,10 @@ export function AppSidebar() {
               {reports.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton tooltip={item.title}>
-                    <Link href={item.url} className="flex items-center gap-3">
+                    <div href={item.url} className="flex items-center gap-3 cursor-pointer">
                       <item.icon />
                       <span>{item.title}</span>
-                    </Link>
+                    </div>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -113,10 +116,10 @@ export function AppSidebar() {
               {accounts.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton tooltip={item.title}>
-                    <Link href={item.url} className="flex items-center gap-3">
+                    <div href={item.url} className="flex items-center gap-3 cursor-pointer">
                       <item.icon />
                       <span>{item.title}</span>
-                    </Link>
+                    </div>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
