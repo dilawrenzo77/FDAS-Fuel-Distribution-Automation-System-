@@ -20,11 +20,7 @@
 
 ---
 
-## 3. Project Structure
-
----
-
-## 4. Getting Started
+## 3. Getting Started
 
 ### Prerequisites
 
@@ -48,3 +44,17 @@ pnpm preview
 
 # Run tests
 pnpm test
+
+```
+
+## Acknowledgments
+
+- **Design Inspiration** — The UI concept and visual direction for this project were inspired by a design I came across on Dribbble: [Design Title](https://dribbble.com/shots/27666940-Fuel-Distribution-Automation-System). Huge thanks to [@username](https://dribbble.com/golamnobi) for sharing their work and sparking the idea.
+
+- **Icons** — [Lucide](https://lucide.dev/) for the clean, consistent icon set.
+
+- **Styling** — [Tailwind CSS](https://tailwindcss.com/) for making the layout and responsive design a breeze.
+
+- **Framework** — [React](https://react.dev/) / [Next.js](https://nextjs.org/) for the foundation of the app.
+
+- **Images** — Placeholder and background assets from [Unsplash](https://unsplash.com/) (or wherever you sourced them).

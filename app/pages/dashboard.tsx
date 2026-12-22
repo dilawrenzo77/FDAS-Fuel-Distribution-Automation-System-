@@ -45,17 +45,17 @@ export default function dashboard() {
     }
 
     return <main className="space-y-5 w-full">
-        <div className="flex items-start justify-between py-1 gap-2 flex-wrap">
+        <div className="w-full flex flex-col md:flex-row items-start justify-between py-1 gap-2">
             <div className="flex flex-col items-start gap-1">
                 <p className="text-gray-600 text-xs">Regional Review - Abuja Division</p>
                 <p className="text-gray-600 font-semibold text-sm">Executive Dashboard</p>
             </div>
-            <div className="flex flex-col items-end gap-1 justify-start min-w-0">
-                <p className="text-gray-600 text-[0.6rem]">
+            <div className="flex flex-col md:items-end items-start gap-1 justify-start min-w-0 w-full">
+                <p className="w-full text-gray-600 text-[0.6rem] md:text-end text-start">
                     Last refreshed 01 Jan 2027, 09:42 AM. Auto-refresh every 5min
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-start md:justify-end gap-2">
                     <div className="flex items-center gap-2 rounded-full px-2 py-1 border border-gray-400">
                         <CalendarDays size={15} className="text-gray-600"/>
                         <p className="text-xs text-gray-600">01 June - 30 June, 2026</p>
@@ -77,7 +77,7 @@ export default function dashboard() {
             </div>
         </div>
 
-        <div className="flex items-stretch justify-between gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="flex flex-col items-center flex-1 min-w-0 gap-2">
                 <div className="bg-[url('/pat1.jpg')] bg-cover bg-center bg-no-repeat rounded-md bg-black/20 flex flex-col items-start w-full gap-5 p-2">
                     <div className="flex items-center justify-between w-full">
@@ -209,15 +209,15 @@ export default function dashboard() {
         </div>
 
 
-        <div className="flex items-start p-2 gap-2">
-            <div className="w-7/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
+        <div className="flex flex-col md:flex-row items-start p-2 gap-2">
+            <div className="w-full md:w-7/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
                 <div className="flex items-center justify-between p-2">
                     <div className="flex flex-col items-start gap-1 min-w-0">
                         <p className="text-sm font-semibold">Recent Demand Requests</p>
                         <p className="text-xs text-gray-400">Latest incoming request . awaiting officer review</p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="sm:flex flex-wrap items-center gap-2 hidden">
                         <div className="flex items-center gap-2 rounded-full px-2 py-1 border border-gray-400">
                             <p className="text-[0.6rem] text-gray-600">All Deports </p>
                             <ChevronDown size={15} className="text-gray-600"/>
@@ -318,7 +318,7 @@ export default function dashboard() {
 
 
 
-            <div className="flex h-full flex-col items-start gap-4 flex-1 min-w-0">
+            <div className="flex h-full flex-col items-start gap-4 flex-1 min-w-0 w-full">
 
                 {/* ── Card 1: chart takes 3/5 of the column ── */}
                 <div className="flex w-full flex-[3] min-h-0 flex-col rounded-md bg-white gap-2 shadow-md shadow-gray-400/40">
@@ -366,8 +366,8 @@ export default function dashboard() {
 
 
 
-        <div className="flex items-stretch p-2 gap-2">
-            <div className="w-7/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
+        <div className="flex flex-col md:flex-row items-start md:items-stretch p-2 gap-2">
+            <div className="w-full md:w-7/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
                 <div className="flex items-center justify-between p-2">
                     <div className="flex flex-col items-start gap-1 min-w-0">
                         <p className="text-sm font-semibold">Comparative Analysis</p>
@@ -402,7 +402,7 @@ export default function dashboard() {
             </div>
 
 
-            <div className="flex flex-col items-start gap-3 bg-white rounded-md w-5/12 min-h-0 p-2 shadow-md shadow-gray-400/40">
+            <div className="flex flex-col items-start gap-3 bg-white rounded-md w-full md:w-5/12 min-h-0 p-2 shadow-md shadow-gray-400/40">
                 <div className="flex flex-col items-start gap-1 min-w-0">
                     <p className="text-sm font-semibold">Fraud/Anomaly Detection</p>
                     <p className="text-xs text-gray-400">Automatic risk Indicators flagged for review</p>
@@ -451,15 +451,15 @@ export default function dashboard() {
         
         
         
-        <div className="flex items-stretch p-2 gap-2">
-            <div className="w-8/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
+        <div className="flex flex-col md:flex-row items-start md:items-stretch p-2 gap-2">
+            <div className="w-full md:w-8/12 min-w-0 bg-white rounded-md space-y-4 shadow-md shadow-gray-400/40">
                 <div className="flex items-center justify-between p-2">
                     <div className="flex flex-col items-start gap-1 min-w-0">
                         <p className="text-sm font-semibold">Customer Transaction & Allocation History</p>
                         <p className="text-xs text-gray-400">Last 12 months . 47 transactions . BDT 8.4M total value</p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="sm:flex flex-wrap items-center gap-2 hidden">
                         <div className="flex items-center gap-2 rounded-full px-2 py-1 border border-gray-400">
                             <p className="text-[0.6rem] text-gray-300">Period </p>
                             <p className="text-[0.6rem] text-gray-600 font-semibold">Last 12M </p>
@@ -552,7 +552,7 @@ export default function dashboard() {
                 </div>
             </div>
 
-            <div className="w-4/12 min-w-0  flex flex-col gap-2 ">
+            <div className="w-full md:w-4/12 min-w-0  flex flex-col gap-2 ">
                 <div className="bg-white flex flex-col gap-4 shadow-md shadow-gray-400/40 rounded-md p-2">
                     <div className="flex items-center justify-between w-full">
                         <p className="font-semibold text-xs">Approval Workflow</p>
@@ -628,11 +628,11 @@ export default function dashboard() {
 
                     <div className="flex flex-col items-start gap-1 w-full">
                         <div className="w-full flex items-stretch justify-between ">
-                            <input type="text" placeholder="4000"  className="bg-white py-1 px-2 placeholder:text-xs w-full"/>
-                            <button className="bg-gray-400 rounded-sm py-1 px-2 text-xs">litres</button>
+                            <input type="text" placeholder="4000"  className="bg-white py-1 px-2 placeholder:text-xs rounded-l-sm w-full"/>
+                            <button className="bg-gray-400 rounded-r-sm py-1 px-2 text-xs">litres</button>
                         </div>
 
-                        <div className="flex items-center gap-2 w-full">
+                        <div className="flex items-center gap-2 w-full flex-wrap">
                             <div className="rounded-full px-2 border border-gray-600">
                                 <p className="text-[0.6rem] text-gray-600">25%</p>
                             </div>
@@ -668,11 +668,11 @@ export default function dashboard() {
                     </div>
 
                     <div className="flex items-center gap-2 w-full">
-                        <button className="border border-gray-600 text-xs text-gray-600 bg-white rounded-sm py-1 px-4">
+                        <button className="border border-gray-600 text-[0.6rem] sm:text-xs text-gray-600 bg-white rounded-sm py-1 px-4">
                             Save Draft
                         </button>
 
-                        <button className="flex items-center justify-center gap-2 grow text-sm text-white bg-green-500 rounded-sm py-1">
+                        <button className="flex items-center justify-center gap-2 grow text-[0.6rem] sm:text-xs text-white bg-green-500 rounded-sm py-1">
                             Confirm Allocation
                             <span><ArrowRight size={15}/></span>
                         </button>
